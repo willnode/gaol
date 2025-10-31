@@ -18,7 +18,9 @@ pub mod platform {
     pub use self::macos::{ChildSandbox, Operation, Sandbox};
     #[cfg(target_os="freebsd")]
     pub use self::freebsd::{ChildSandbox, Operation, Sandbox};
-    #[cfg(any(target_os="android", target_os="linux", target_os="macos", target_os="freebsd"))]
+    #[cfg(target_os="redox")]
+    pub use self::redox::{ChildSandbox, Operation, Sandbox};
+    #[cfg(any(target_os="android", target_os="linux", target_os="macos", target_os="freebsd", target_os="redox"))]
     pub use self::unix::process::{self, Process};
 
     #[cfg(any(target_os="android", target_os="linux"))]
@@ -27,7 +29,9 @@ pub mod platform {
     pub mod macos;
     #[cfg(target_os="freebsd")]
     pub mod freebsd;
-    #[cfg(any(target_os="android", target_os="linux", target_os="macos", target_os="freebsd"))]
+    #[cfg(target_os="redox")]
+    pub mod redox;
+    #[cfg(any(target_os="android", target_os="linux", target_os="macos", target_os="freebsd", target_os="redox"))]
     pub mod unix;
 }
 
